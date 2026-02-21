@@ -1,0 +1,20 @@
+<h1 class="mt-4">Admin Dashboard</h1>
+<p class="lead mb-3">Welcome Admin <%= user.name %></p>
+
+<h1>Active Sessions</h1>
+
+<ul>
+  <% Object.entries(sessions).forEach(([sid, session]) => { %>
+    <li>
+      <p>Session ID: <%= sid %></p>
+      <p>User ID: <%= session?.passport?.user %></p>
+    </li>
+    <form action="/admin/<%= sid %>/delete" method="POST">
+        <button type="submit" class="btn btn-danger btn-sm">
+            Delete Session
+        </button>
+    </form>
+  <% }) %>
+</ul>
+
+<a href="/auth/logout" class="btn btn-secondary">Logout</a>
